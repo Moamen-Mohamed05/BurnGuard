@@ -1,0 +1,14 @@
+# BurnVision - Core Dependencies
+nicegui>=2.0.0
+opencv-python>=4.9.0
+numpy>=1.26.0
+pandas>=2.2.0
+plotly>=5.20.0
+pillow>=10.3.0
+scikit-learn>=1.4.0
+scikit-image>=0.22.0
+joblib>=1.3.0
+
+# Optional ML Classifier Backends (uncomment / install when integrating trained models)
+# xgboost>=2.0.0
+# lightgbm>=4.3.0
