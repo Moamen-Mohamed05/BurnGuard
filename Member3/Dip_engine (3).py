@@ -17,11 +17,14 @@ from tqdm import tqdm
 # Resolve script directory and prepend to sys.path for peer module imports
 BASE_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(BASE_DIR))
+MEMBER1_DIR = BASE_DIR.parent / "member1"
+if MEMBER1_DIR.exists():
+    sys.path.insert(0, str(MEMBER1_DIR))
 
 import member1_color_prep as m1  # Member 1 preprocessing and color features
 
 # Raw dataset root: prefer full dataset, fall back to bundled sample split
-DATASET_ROOT = BASE_DIR / "skin burn dataset"
+DATASET_ROOT = Path(r"B:\BurnGuard-main\skin burn dataset")
 if not DATASET_ROOT.exists():
     DATASET_ROOT = BASE_DIR / "sample" / "sample"
 
@@ -130,7 +133,11 @@ def eight_direction_chain_code(contour):
         points = points[::-1]
     closed_points = np.vstack([points, points[:1]])
     steps = np.diff(closed_points, axis=0)
-    return [direction_to_code[(int(dx), int(dy))] for dx, dy in steps]
+    return [
+        direction_to_code[(int(dx), int(dy))]
+        for dx, dy in steps
+        if (int(dx), int(dy)) in direction_to_code
+    ]
 
 
 def normalize_chain_code(code):

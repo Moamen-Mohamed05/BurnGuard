@@ -25,7 +25,7 @@ from xgboost import XGBClassifier
 warnings.filterwarnings("ignore")
 
 BASE_DIR = Path(__file__).resolve().parent
-CSV_PATH = BASE_DIR / "member3_outputs" / "final_features_46.csv"
+CSV_PATH = BASE_DIR.parent / "Member3" / "member3_outputs" / "final_features_46.csv"
 
 
 # =====================================================================
@@ -33,7 +33,7 @@ CSV_PATH = BASE_DIR / "member3_outputs" / "final_features_46.csv"
 # =====================================================================
 def engineer_features(df_46: pd.DataFrame) -> pd.DataFrame:
     """
-    Takes the exact 46 features produced by Members 1, 2, and 3
+    Takes the exact 46 features produced by Members 1, 2, and 3 (Dip_engine v3)
     and adds domain-specific statistical & interaction features (46 -> 107).
     """
     df = df_46.copy()
@@ -41,10 +41,10 @@ def engineer_features(df_46: pd.DataFrame) -> pd.DataFrame:
 
     # --- A. Rotation-Invariant GLCM Texture Features (Member 3) ---
     glcm_metrics = ["contrast", "homogeneity", "energy", "entropy"]
-    angles = ["0deg", "45deg", "90deg", "135deg"]
+    angles = ["0", "45", "90", "135"]
 
     for metric in glcm_metrics:
-        cols = [f"{metric}_{ang}" for ang in angles if f"{metric}_{ang}" in df.columns]
+        cols = [f"glcm_{metric}_{ang}" for ang in angles if f"glcm_{metric}_{ang}" in df.columns]
         if len(cols) == 4:
             vals = df[cols].values
             df[f"glcm_{metric}_mean"] = np.mean(vals, axis=1)
@@ -55,15 +55,7 @@ def engineer_features(df_46: pd.DataFrame) -> pd.DataFrame:
         df["glcm_contrast_to_homog"] = df["glcm_contrast_mean"] / (df["glcm_homogeneity_mean"] + eps)
         df["glcm_texture_complexity"] = df["glcm_contrast_mean"] * df["glcm_entropy_mean"]
 
-    # --- B. Shape Compactness & Chain-Code Entropy (Member 3) ---
-    if {"shape_area", "shape_perimeter"}.issubset(df.columns):
-        area = np.maximum(df["shape_area"].values, 0.0)
-        perim = np.maximum(df["shape_perimeter"].values, 0.0)
-        df["shape_compactness"] = (perim ** 2) / (4.0 * np.pi * area + eps)
-        df["shape_area_perim_ratio"] = area / (perim + eps)
-        df["log_shape_area"] = np.log1p(area)
-        df["log_shape_perimeter"] = np.log1p(perim)
-
+    # --- B. Chain-Code & Shape-Number Features (Member 3) ---
     chain_cols = [f"chain_dir_{i}" for i in range(8) if f"chain_dir_{i}" in df.columns]
     if len(chain_cols) == 8:
         p = np.clip(df[chain_cols].values, 0.0, 1.0)
@@ -74,6 +66,13 @@ def engineer_features(df_46: pd.DataFrame) -> pd.DataFrame:
         diagonal = p_norm[:, 1] + p_norm[:, 3] + p_norm[:, 5] + p_norm[:, 7]
         df["chain_cardinal_minus_diag"] = cardinal - diagonal
 
+    if {"sn_straight", "sn_left", "sn_right", "sn_entropy"}.issubset(df.columns):
+        turn_total = df["sn_left"] + df["sn_right"]
+        df["sn_turn_total"] = turn_total
+        df["sn_turn_imbalance"] = df["sn_left"] - df["sn_right"]
+        df["sn_straight_to_turn"] = df["sn_straight"] / (turn_total + eps)
+        df["sn_curvature_index"] = turn_total * df["sn_entropy"]
+
     # --- C. Edge & Gradient Interactions (Member 2) ---
     if {"edge_density", "mean_edge_strength", "orientation_ratio"}.issubset(df.columns):
         df["edge_strength_x_density"] = df["mean_edge_strength"] * df["edge_density"]
@@ -83,9 +82,9 @@ def engineer_features(df_46: pd.DataFrame) -> pd.DataFrame:
     # --- D. Color Channel Heterogeneity & Cross-Channel Ratios (Member 1) ---
     known_m2_m3 = {
         "edge_density", "mean_edge_strength", "orientation_ratio",
-        "shape_area", "shape_perimeter", "shape_circularity", "shape_aspect_ratio",
+        "sn_straight", "sn_left", "sn_right", "sn_entropy",
         *chain_cols,
-        *[f"{m}_{a}" for m in glcm_metrics for a in angles],
+        *[f"glcm_{m}_{a}" for m in glcm_metrics for a in angles],
     }
     m1_cols = [c for c in df_46.columns if c not in known_m2_m3]
 

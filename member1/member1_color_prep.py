@@ -19,15 +19,15 @@ import numpy as np
 from tqdm import tqdm
 
 # ====================== Paths (change if needed) ======================
-DATASET_ROOT = r"D:\CV\archive\skin burn dataset"
-OUT_ROOT = r"D:\CV\Result"
+DATASET_ROOT = r"B:\BurnGuard-main\skin burn dataset"
+OUT_ROOT = r"B:\BurnGuard-main\member1\Result"
 ENHANCED_DIR = os.path.join(OUT_ROOT, "enhanced")
 CSV_PATH = os.path.join(OUT_ROOT, "features_member1.csv")
 DEMO_IMAGE = os.path.join(DATASET_ROOT, "train", "1st degree burn", "0_img13.jpg")
 DEMO_OUT = os.path.join(OUT_ROOT, "comparison_demo.png")
 
 SPLITS = ["train", "valid", "test"]
-IMG_EXTS = (".jpg", ".jpeg", ".png", ".bmp")
+IMG_EXTS = (".jpg", ".jpeg", ".png", ".bmp", ".webp")
 IMG_SIZE = (224, 224)
 
 FEATURE_NAMES = [
@@ -95,6 +95,9 @@ def labeled_panel(image, title):
 
 
 def make_comparison(path, out_path):
+    out_dir = os.path.dirname(out_path)
+    if out_dir:
+        os.makedirs(out_dir, exist_ok=True)
     img = cv2.imread(path)
     if img is None:
         raise FileNotFoundError(f"Could not read image: {path}")
@@ -175,4 +178,3 @@ if __name__ == "__main__":
         run_dataset(["test"], append=True)
     else:
         print("Usage: python member1_color_prep.py [demo|all|test]")
-        

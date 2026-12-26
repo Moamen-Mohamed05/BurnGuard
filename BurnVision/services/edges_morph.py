@@ -1,14 +1,14 @@
-
 import sys
 import cv2
 import numpy as np
 import pandas as pd
 from pathlib import Path
 
-BASE_DIR = Path(__file__).resolve().parent
-MEMBER1_DIR = BASE_DIR
-DATASET_ROOT = BASE_DIR / "skin burn dataset"
-RESULTS_DIR = BASE_DIR / "member2_results"
+# Project paths
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+MEMBER1_DIR = PROJECT_ROOT / "member1"
+DATASET_ROOT = Path(r"B:\BurnGuard-main\skin burn dataset")
+RESULTS_DIR = Path(__file__).resolve().parent / "results"
 
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -137,8 +137,9 @@ def process_dataset(split_name):
         try:
             features, processed = extract_edge_features(image_path)
 
-            # Class name is the parent folder name
-            label = image_path.parent.name
+            # Class name is the parent folder name; flat images inside split get 'unlabeled'
+            parts = image_path.relative_to(split_dir).parts
+            label = parts[0] if len(parts) > 1 else "unlabeled"
 
             row = {
                 "image_name": image_path.name,
@@ -169,7 +170,7 @@ def process_dataset(split_name):
                 "error": str(error)
             })
 
-        if index % 25 == 0 or index == len(image_files):
+        if index % 500 == 0 or index == len(image_files):
             print(f"Processed {index}/{len(image_files)}")
 
     # Save successful features
@@ -202,8 +203,8 @@ if __name__ == "__main__":
     total_success = 0
     total_failed = 0
 
-    # Process training and validation datasets
-    for split in ["train", "valid"]:
+    # Process train, validation, and test datasets
+    for split in ["train", "valid", "test"]:
         success, failed = process_dataset(split)
 
         total_success += success
@@ -212,7 +213,8 @@ if __name__ == "__main__":
     # Save combined results
     csv_files = [
         RESULTS_DIR / "edges_morph_train.csv",
-        RESULTS_DIR / "edges_morph_valid.csv"
+        RESULTS_DIR / "edges_morph_valid.csv",
+        RESULTS_DIR / "edges_morph_test.csv",
     ]
 
     available_dfs = [
@@ -235,5 +237,5 @@ if __name__ == "__main__":
     print("\n========== FINAL REPORT ==========")
     print(f"Total successful images: {total_success}")
     print(f"Total failed images: {total_failed}")
-    print("Expected images: 300")
+    print(f"Total attempted images: {total_success + total_failed}")
     print("==================================")

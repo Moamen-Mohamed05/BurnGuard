@@ -1,438 +1,438 @@
 {
-  "best_model_key": "extratrees",
-  "best_model_name": "ExtraTrees (Balanced Weights)",
+  "best_model_key": "extratrees_natural",
+  "best_model_name": "ExtraTrees (Natural Weights)",
   "ranking": [
-    "extratrees",
     "extratrees_natural",
     "soft_voting",
+    "extratrees",
     "random_forest",
     "lightgbm",
     "xgboost"
   ],
   "class_names": [
-    "1st degree burn",
-    "2nd degree burn",
-    "3nd degree burn"
+    "1st degree",
+    "2nd degree",
+    "3rd degree"
   ],
   "models": {
     "extratrees": {
       "key": "extratrees",
       "display_name": "ExtraTrees (Balanced Weights)",
-      "train_accuracy": 0.969,
-      "eval_accuracy": 0.7558,
-      "overfitting_gap": 0.2132,
-      "macro_precision": 0.7861,
-      "macro_recall": 0.7838,
-      "macro_f1": 0.7707,
-      "weighted_f1": 0.7546,
-      "train_time_sec": 4.61,
-      "avg_inference_ms": 0.012,
-      "selected_features_count": 81,
+      "train_accuracy": 0.97,
+      "eval_accuracy": 0.7522,
+      "overfitting_gap": 0.2178,
+      "macro_precision": 0.7805,
+      "macro_recall": 0.7806,
+      "macro_f1": 0.7661,
+      "weighted_f1": 0.7506,
+      "train_time_sec": 4.81,
+      "avg_inference_ms": 0.013,
+      "selected_features_count": 78,
       "total_features_count": 107,
       "eval_samples": 14868,
       "confusion_matrix": [
         [
-          3823,
-          2281,
-          189
+          3793,
+          2282,
+          218
         ],
         [
-          453,
-          4366,
-          393
+          436,
+          4346,
+          430
         ],
         [
-          22,
-          293,
-          3048
+          45,
+          274,
+          3044
         ]
       ],
       "per_class": {
-        "1st degree burn": {
-          "precision": 0.8895,
-          "recall": 0.6075,
-          "f1_score": 0.7219,
+        "1st degree": {
+          "precision": 0.8875,
+          "recall": 0.6027,
+          "f1_score": 0.7179,
           "support": 6293
         },
-        "2nd degree burn": {
-          "precision": 0.6291,
-          "recall": 0.8377,
-          "f1_score": 0.7186,
+        "2nd degree": {
+          "precision": 0.6297,
+          "recall": 0.8338,
+          "f1_score": 0.7175,
           "support": 5212
         },
-        "3nd degree burn": {
-          "precision": 0.8397,
-          "recall": 0.9063,
-          "f1_score": 0.8717,
+        "3rd degree": {
+          "precision": 0.8245,
+          "recall": 0.9051,
+          "f1_score": 0.8629,
           "support": 3363
         }
       },
       "top_features": {
-        "edge_density": 0.03733,
-        "color_std_x_edges": 0.03561,
-        "mean_edge_strength": 0.03239,
-        "homogeneity_90deg": 0.02532,
-        "edge_strength_x_density": 0.02519,
-        "chain_max_dir": 0.02066,
-        "chain_cardinal_minus_diag": 0.02047,
-        "chain_entropy": 0.02019,
-        "glcm_homogeneity_mean": 0.01859,
-        "glcm_entropy_std": 0.01805,
-        "shape_circularity": 0.01795,
-        "entropy_45deg": 0.01774,
-        "glcm_contrast_to_homog": 0.01691,
-        "shape_area_perim_ratio": 0.01652,
-        "glcm_contrast_mean": 0.01631
+        "mean_edge_strength": 0.04813,
+        "color_std_x_edges": 0.04636,
+        "edge_density": 0.0415,
+        "edge_strength_x_density": 0.02995,
+        "chain_max_dir": 0.02343,
+        "chain_entropy": 0.02269,
+        "glcm_entropy_45": 0.0224,
+        "L_range": 0.02148,
+        "glcm_entropy_135": 0.02137,
+        "V_std": 0.01916,
+        "color_std_x_glcm_contrast": 0.01809,
+        "glcm_entropy_90": 0.01681,
+        "glcm_energy_mean": 0.01635,
+        "L_std": 0.01506,
+        "color_cv_V": 0.01466
       }
     },
     "extratrees_natural": {
       "key": "extratrees_natural",
       "display_name": "ExtraTrees (Natural Weights)",
-      "train_accuracy": 0.9729,
-      "eval_accuracy": 0.7535,
-      "overfitting_gap": 0.2194,
-      "macro_precision": 0.7986,
-      "macro_recall": 0.7726,
-      "macro_f1": 0.7697,
-      "weighted_f1": 0.7545,
-      "train_time_sec": 4.44,
-      "avg_inference_ms": 0.015,
-      "selected_features_count": 81,
+      "train_accuracy": 0.9745,
+      "eval_accuracy": 0.7536,
+      "overfitting_gap": 0.2208,
+      "macro_precision": 0.7992,
+      "macro_recall": 0.7732,
+      "macro_f1": 0.7702,
+      "weighted_f1": 0.7543,
+      "train_time_sec": 4.41,
+      "avg_inference_ms": 0.016,
+      "selected_features_count": 78,
       "total_features_count": 107,
       "eval_samples": 14868,
       "confusion_matrix": [
         [
-          3848,
-          2339,
-          106
+          3823,
+          2368,
+          102
         ],
         [
-          443,
-          4557,
-          212
+          438,
+          4577,
+          197
         ],
         [
-          80,
-          485,
-          2798
+          109,
+          449,
+          2805
         ]
       ],
       "per_class": {
-        "1st degree burn": {
-          "precision": 0.8803,
-          "recall": 0.6115,
-          "f1_score": 0.7217,
+        "1st degree": {
+          "precision": 0.8748,
+          "recall": 0.6075,
+          "f1_score": 0.7171,
           "support": 6293
         },
-        "2nd degree burn": {
-          "precision": 0.6174,
-          "recall": 0.8743,
-          "f1_score": 0.7237,
+        "2nd degree": {
+          "precision": 0.619,
+          "recall": 0.8782,
+          "f1_score": 0.7262,
           "support": 5212
         },
-        "3nd degree burn": {
-          "precision": 0.8979,
-          "recall": 0.832,
-          "f1_score": 0.8637,
+        "3rd degree": {
+          "precision": 0.9037,
+          "recall": 0.8341,
+          "f1_score": 0.8675,
           "support": 3363
         }
       },
       "top_features": {
-        "edge_density": 0.03085,
-        "chain_max_dir": 0.02946,
-        "color_std_x_edges": 0.02902,
-        "homogeneity_90deg": 0.027,
-        "chain_entropy": 0.02622,
-        "chain_cardinal_minus_diag": 0.0261,
-        "mean_edge_strength": 0.02456,
-        "edge_strength_x_density": 0.02309,
-        "glcm_entropy_std": 0.02305,
-        "shape_circularity": 0.02221,
-        "shape_area_perim_ratio": 0.02167,
-        "shape_area": 0.01715,
-        "contrast_90deg": 0.01712,
-        "V_std": 0.0168,
-        "L_range": 0.01645
+        "mean_edge_strength": 0.04115,
+        "edge_density": 0.04015,
+        "color_std_x_edges": 0.03747,
+        "chain_max_dir": 0.0306,
+        "chain_entropy": 0.02882,
+        "edge_strength_x_density": 0.02556,
+        "V_std": 0.02177,
+        "L_range": 0.02101,
+        "glcm_entropy_45": 0.02011,
+        "sn_entropy": 0.01762,
+        "glcm_energy_45": 0.01724,
+        "glcm_entropy_135": 0.01682,
+        "glcm_energy_90": 0.01615,
+        "glcm_entropy_90": 0.01606,
+        "S_std": 0.01578
       }
     },
     "random_forest": {
       "key": "random_forest",
       "display_name": "Random Forest (Tuned)",
-      "train_accuracy": 0.9661,
-      "eval_accuracy": 0.7415,
-      "overfitting_gap": 0.2247,
-      "macro_precision": 0.791,
-      "macro_recall": 0.7634,
-      "macro_f1": 0.7587,
-      "weighted_f1": 0.7419,
-      "train_time_sec": 18.85,
-      "avg_inference_ms": 0.013,
-      "selected_features_count": 81,
+      "train_accuracy": 0.9626,
+      "eval_accuracy": 0.7427,
+      "overfitting_gap": 0.2199,
+      "macro_precision": 0.7913,
+      "macro_recall": 0.763,
+      "macro_f1": 0.7591,
+      "weighted_f1": 0.7433,
+      "train_time_sec": 18.94,
+      "avg_inference_ms": 0.01,
+      "selected_features_count": 78,
       "total_features_count": 107,
       "eval_samples": 14868,
       "confusion_matrix": [
         [
-          3678,
-          2503,
-          112
+          3715,
+          2463,
+          115
         ],
         [
-          438,
-          4537,
-          237
+          424,
+          4554,
+          234
         ],
         [
-          55,
-          499,
-          2809
+          80,
+          509,
+          2774
         ]
       ],
       "per_class": {
-        "1st degree burn": {
-          "precision": 0.8818,
-          "recall": 0.5845,
-          "f1_score": 0.703,
+        "1st degree": {
+          "precision": 0.8805,
+          "recall": 0.5903,
+          "f1_score": 0.7068,
           "support": 6293
         },
-        "2nd degree burn": {
-          "precision": 0.6018,
-          "recall": 0.8705,
-          "f1_score": 0.7116,
+        "2nd degree": {
+          "precision": 0.6051,
+          "recall": 0.8738,
+          "f1_score": 0.715,
           "support": 5212
         },
-        "3nd degree burn": {
-          "precision": 0.8895,
-          "recall": 0.8353,
-          "f1_score": 0.8615,
+        "3rd degree": {
+          "precision": 0.8882,
+          "recall": 0.8249,
+          "f1_score": 0.8554,
           "support": 3363
         }
       },
       "top_features": {
-        "edge_density": 0.0805,
-        "color_std_x_edges": 0.0456,
-        "edge_strength_x_density": 0.04288,
-        "chain_cardinal_minus_diag": 0.03206,
-        "edge_strength_per_density": 0.03121,
-        "glcm_entropy_std": 0.03071,
-        "chain_max_dir": 0.02599,
-        "V_std": 0.02207,
-        "chain_entropy": 0.02148,
-        "color_cv_S": 0.0213,
-        "color_cv_V": 0.02068,
-        "S_std": 0.01967,
-        "log_shape_area": 0.01878,
-        "shape_area": 0.01777,
-        "shape_area_perim_ratio": 0.01759
+        "edge_density": 0.09688,
+        "color_std_x_edges": 0.04701,
+        "chain_entropy": 0.04248,
+        "edge_strength_x_density": 0.04099,
+        "chain_max_dir": 0.03804,
+        "glcm_energy_std": 0.03096,
+        "edge_strength_per_density": 0.03032,
+        "mean_edge_strength": 0.02838,
+        "V_std": 0.02576,
+        "L_std": 0.02077,
+        "log_orientation_ratio": 0.02036,
+        "S_std": 0.0203,
+        "color_cv_V": 0.01932,
+        "L_range": 0.01877,
+        "diff_H_mean_minus_a_mean": 0.01823
       }
     },
     "soft_voting": {
       "key": "soft_voting",
       "display_name": "Soft Voting Ensemble",
-      "train_accuracy": 0.9684,
-      "eval_accuracy": 0.7514,
-      "overfitting_gap": 0.217,
-      "macro_precision": 0.7938,
-      "macro_recall": 0.7753,
-      "macro_f1": 0.7681,
-      "weighted_f1": 0.7513,
-      "train_time_sec": 32.76,
-      "avg_inference_ms": 0.034,
-      "selected_features_count": 81,
+      "train_accuracy": 0.9695,
+      "eval_accuracy": 0.7528,
+      "overfitting_gap": 0.2166,
+      "macro_precision": 0.7955,
+      "macro_recall": 0.7756,
+      "macro_f1": 0.7689,
+      "weighted_f1": 0.7527,
+      "train_time_sec": 34.08,
+      "avg_inference_ms": 0.038,
+      "selected_features_count": 78,
       "total_features_count": 107,
       "eval_samples": 14868,
       "confusion_matrix": [
         [
-          3755,
-          2405,
-          133
+          3767,
+          2401,
+          125
         ],
         [
-          433,
-          4516,
-          263
+          395,
+          4549,
+          268
         ],
         [
-          52,
-          410,
-          2901
+          77,
+          409,
+          2877
         ]
       ],
       "per_class": {
-        "1st degree burn": {
-          "precision": 0.8856,
-          "recall": 0.5967,
-          "f1_score": 0.713,
+        "1st degree": {
+          "precision": 0.8887,
+          "recall": 0.5986,
+          "f1_score": 0.7153,
           "support": 6293
         },
-        "2nd degree burn": {
-          "precision": 0.616,
-          "recall": 0.8665,
-          "f1_score": 0.7201,
+        "2nd degree": {
+          "precision": 0.6182,
+          "recall": 0.8728,
+          "f1_score": 0.7237,
           "support": 5212
         },
-        "3nd degree burn": {
-          "precision": 0.8799,
-          "recall": 0.8626,
-          "f1_score": 0.8712,
+        "3rd degree": {
+          "precision": 0.8798,
+          "recall": 0.8555,
+          "f1_score": 0.8675,
           "support": 3363
         }
       },
       "top_features": {
-        "edge_density": 0.04222,
-        "color_std_x_edges": 0.03199,
-        "edge_strength_x_density": 0.02657,
-        "chain_cardinal_minus_diag": 0.02617,
-        "chain_max_dir": 0.02496,
-        "glcm_entropy_std": 0.02368,
-        "chain_entropy": 0.02284,
-        "mean_edge_strength": 0.0225,
-        "homogeneity_90deg": 0.02173,
-        "shape_area_perim_ratio": 0.01902,
-        "shape_area": 0.01894,
-        "edge_strength_per_density": 0.01888,
-        "shape_circularity": 0.01823,
-        "V_std": 0.01817,
-        "L_range": 0.01745
+        "edge_density": 0.05122,
+        "mean_edge_strength": 0.03956,
+        "color_std_x_edges": 0.03833,
+        "chain_max_dir": 0.02998,
+        "chain_entropy": 0.02995,
+        "edge_strength_x_density": 0.02882,
+        "V_std": 0.02291,
+        "L_range": 0.02138,
+        "glcm_energy_std": 0.0187,
+        "edge_strength_per_density": 0.01849,
+        "S_std": 0.017,
+        "L_std": 0.01699,
+        "log_orientation_ratio": 0.01677,
+        "diff_H_mean_minus_a_mean": 0.01652,
+        "color_cv_V": 0.01624
       }
     },
     "lightgbm": {
       "key": "lightgbm",
-      "display_name": "LightGBM (336 trees)",
-      "train_accuracy": 0.8993,
-      "eval_accuracy": 0.7135,
-      "overfitting_gap": 0.1858,
-      "macro_precision": 0.761,
-      "macro_recall": 0.7362,
-      "macro_f1": 0.7304,
-      "weighted_f1": 0.7138,
-      "train_time_sec": 3.69,
-      "avg_inference_ms": 0.018,
-      "selected_features_count": 81,
+      "display_name": "LightGBM (318 trees)",
+      "train_accuracy": 0.8889,
+      "eval_accuracy": 0.7119,
+      "overfitting_gap": 0.177,
+      "macro_precision": 0.7577,
+      "macro_recall": 0.7344,
+      "macro_f1": 0.7278,
+      "weighted_f1": 0.7119,
+      "train_time_sec": 3.53,
+      "avg_inference_ms": 0.017,
+      "selected_features_count": 78,
       "total_features_count": 107,
       "eval_samples": 14868,
       "confusion_matrix": [
         [
-          3524,
-          2628,
-          141
+          3510,
+          2626,
+          157
         ],
         [
-          525,
-          4339,
-          348
+          498,
+          4345,
+          369
         ],
         [
-          61,
-          557,
-          2745
+          91,
+          542,
+          2730
         ]
       ],
       "per_class": {
-        "1st degree burn": {
-          "precision": 0.8574,
-          "recall": 0.56,
-          "f1_score": 0.6775,
+        "1st degree": {
+          "precision": 0.8563,
+          "recall": 0.5578,
+          "f1_score": 0.6755,
           "support": 6293
         },
-        "2nd degree burn": {
-          "precision": 0.5767,
-          "recall": 0.8325,
-          "f1_score": 0.6814,
+        "2nd degree": {
+          "precision": 0.5783,
+          "recall": 0.8337,
+          "f1_score": 0.6829,
           "support": 5212
         },
-        "3nd degree burn": {
-          "precision": 0.8488,
-          "recall": 0.8162,
-          "f1_score": 0.8322,
+        "3rd degree": {
+          "precision": 0.8385,
+          "recall": 0.8118,
+          "f1_score": 0.8249,
           "support": 3363
         }
       },
       "top_features": {
-        "H_std": 0.0338,
-        "shape_area": 0.03245,
-        "color_cv_S": 0.02712,
-        "log_orientation_ratio": 0.02598,
-        "chain_cardinal_minus_diag": 0.02598,
-        "L_range": 0.02591,
-        "H_mean": 0.02577,
-        "edge_strength_per_density": 0.02567,
-        "diff_H_mean_minus_b_mean": 0.02346,
-        "glcm_energy_std": 0.02342,
-        "color_cv_a": 0.02335,
-        "glcm_entropy_std": 0.02273,
-        "S_std": 0.02159,
-        "color_cv_b": 0.02152,
-        "diff_H_mean_minus_a_mean": 0.02124
+        "mean_edge_strength": 0.04003,
+        "diff_H_mean_minus_a_mean": 0.03776,
+        "log_orientation_ratio": 0.03321,
+        "color_cv_S": 0.02845,
+        "V_std": 0.02809,
+        "L_range": 0.02755,
+        "color_cv_b": 0.02568,
+        "chain_max_dir": 0.0251,
+        "color_cv_a": 0.02413,
+        "edge_strength_per_density": 0.02358,
+        "a_std": 0.02286,
+        "chain_entropy": 0.02276,
+        "sn_turn_imbalance": 0.02261,
+        "S_std": 0.02146,
+        "L_std": 0.02117
       }
     },
     "xgboost": {
       "key": "xgboost",
-      "display_name": "XGBoost (411 trees)",
-      "train_accuracy": 0.8627,
-      "eval_accuracy": 0.6948,
-      "overfitting_gap": 0.1679,
-      "macro_precision": 0.743,
-      "macro_recall": 0.7168,
-      "macro_f1": 0.7124,
-      "weighted_f1": 0.6957,
-      "train_time_sec": 7.48,
-      "avg_inference_ms": 0.009,
-      "selected_features_count": 81,
+      "display_name": "XGBoost (454 trees)",
+      "train_accuracy": 0.87,
+      "eval_accuracy": 0.7037,
+      "overfitting_gap": 0.1663,
+      "macro_precision": 0.749,
+      "macro_recall": 0.7262,
+      "macro_f1": 0.7199,
+      "weighted_f1": 0.7037,
+      "train_time_sec": 8.26,
+      "avg_inference_ms": 0.012,
+      "selected_features_count": 78,
       "total_features_count": 107,
       "eval_samples": 14868,
       "confusion_matrix": [
         [
-          3446,
-          2704,
-          143
+          3473,
+          2657,
+          163
         ],
         [
-          626,
-          4213,
-          373
+          553,
+          4279,
+          380
         ],
         [
-          69,
-          622,
-          2672
+          94,
+          559,
+          2710
         ]
       ],
       "per_class": {
-        "1st degree burn": {
-          "precision": 0.8322,
-          "recall": 0.5476,
-          "f1_score": 0.6605,
+        "1st degree": {
+          "precision": 0.843,
+          "recall": 0.5519,
+          "f1_score": 0.6671,
           "support": 6293
         },
-        "2nd degree burn": {
-          "precision": 0.5588,
-          "recall": 0.8083,
-          "f1_score": 0.6608,
+        "2nd degree": {
+          "precision": 0.5709,
+          "recall": 0.821,
+          "f1_score": 0.6735,
           "support": 5212
         },
-        "3nd degree burn": {
-          "precision": 0.8381,
-          "recall": 0.7945,
-          "f1_score": 0.8158,
+        "3rd degree": {
+          "precision": 0.8331,
+          "recall": 0.8058,
+          "f1_score": 0.8192,
           "support": 3363
         }
       },
       "top_features": {
-        "edge_density": 0.17376,
-        "edge_strength_x_density": 0.06359,
-        "color_std_x_edges": 0.02241,
-        "homogeneity_90deg": 0.02106,
-        "chain_cardinal_minus_diag": 0.01877,
-        "glcm_entropy_std": 0.01847,
-        "shape_compactness": 0.01774,
-        "mean_edge_strength": 0.01748,
-        "L_std": 0.01726,
-        "contrast_90deg": 0.01652,
-        "edge_strength_per_density": 0.01542,
-        "V_std": 0.01521,
-        "chain_entropy": 0.01506,
-        "glcm_entropy_mean": 0.01406,
-        "chain_max_dir": 0.01405
+        "edge_density": 0.14198,
+        "edge_strength_x_density": 0.05759,
+        "chain_entropy": 0.02812,
+        "chain_max_dir": 0.02388,
+        "color_std_x_edges": 0.02218,
+        "glcm_energy_std": 0.01982,
+        "edge_strength_per_density": 0.01961,
+        "mean_edge_strength": 0.01915,
+        "glcm_entropy_45": 0.01753,
+        "sn_entropy": 0.01695,
+        "sn_left": 0.01692,
+        "glcm_entropy_std": 0.01688,
+        "L_std": 0.01681,
+        "sn_right": 0.01619,
+        "sn_curvature_index": 0.01575
       }
     }
   }

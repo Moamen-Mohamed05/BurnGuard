@@ -79,11 +79,16 @@ def _engineer_features(df_46: pd.DataFrame) -> pd.DataFrame:
     df = df_46.copy()
     eps = 1e-6
 
+    # --- A. Rotation-Invariant GLCM Texture Features (Member 3) ---
     glcm_metrics = ["contrast", "homogeneity", "energy", "entropy"]
-    angles = ["0deg", "45deg", "90deg", "135deg"]
+    angles = ["0", "45", "90", "135"]
 
     for metric in glcm_metrics:
-        cols = [f"{metric}_{angle}" for angle in angles if f"{metric}_{angle}" in df.columns]
+        cols = [
+            f"glcm_{metric}_{angle}"
+            for angle in angles
+            if f"glcm_{metric}_{angle}" in df.columns
+        ]
         if len(cols) == 4:
             values = df[cols].values
             df[f"glcm_{metric}_mean"] = np.mean(values, axis=1)
@@ -98,26 +103,25 @@ def _engineer_features(df_46: pd.DataFrame) -> pd.DataFrame:
             df["glcm_contrast_mean"] * df["glcm_entropy_mean"]
         )
 
-    if {"shape_area", "shape_perimeter"}.issubset(df.columns):
-        area = np.maximum(df["shape_area"].values, 0.0)
-        perimeter = np.maximum(df["shape_perimeter"].values, 0.0)
-        df["shape_compactness"] = perimeter**2 / (4.0 * np.pi * area + eps)
-        df["shape_area_perim_ratio"] = area / (perimeter + eps)
-        df["log_shape_area"] = np.log1p(area)
-        df["log_shape_perimeter"] = np.log1p(perimeter)
-
+    # --- B. Chain-Code & Shape-Number Features (Member 3) ---
     chain_cols = [f"chain_dir_{i}" for i in range(8) if f"chain_dir_{i}" in df.columns]
     if len(chain_cols) == 8:
         probabilities = np.clip(df[chain_cols].values, 0.0, 1.0)
-        probabilities /= np.sum(probabilities, axis=1, keepdims=True) + eps
-        df["chain_entropy"] = -np.sum(
-            probabilities * np.log2(probabilities + 1e-12), axis=1
-        )
-        df["chain_max_dir"] = np.max(probabilities, axis=1)
-        cardinal = probabilities[:, 0] + probabilities[:, 2] + probabilities[:, 4] + probabilities[:, 6]
-        diagonal = probabilities[:, 1] + probabilities[:, 3] + probabilities[:, 5] + probabilities[:, 7]
+        p_norm = probabilities / (np.sum(probabilities, axis=1, keepdims=True) + eps)
+        df["chain_entropy"] = -np.sum(p_norm * np.log2(p_norm + 1e-12), axis=1)
+        df["chain_max_dir"] = np.max(p_norm, axis=1)
+        cardinal = p_norm[:, 0] + p_norm[:, 2] + p_norm[:, 4] + p_norm[:, 6]
+        diagonal = p_norm[:, 1] + p_norm[:, 3] + p_norm[:, 5] + p_norm[:, 7]
         df["chain_cardinal_minus_diag"] = cardinal - diagonal
 
+    if {"sn_straight", "sn_left", "sn_right", "sn_entropy"}.issubset(df.columns):
+        turn_total = df["sn_left"] + df["sn_right"]
+        df["sn_turn_total"] = turn_total
+        df["sn_turn_imbalance"] = df["sn_left"] - df["sn_right"]
+        df["sn_straight_to_turn"] = df["sn_straight"] / (turn_total + eps)
+        df["sn_curvature_index"] = turn_total * df["sn_entropy"]
+
+    # --- C. Edge & Gradient Interactions (Member 2) ---
     if {"edge_density", "mean_edge_strength", "orientation_ratio"}.issubset(df.columns):
         df["edge_strength_x_density"] = df["mean_edge_strength"] * df["edge_density"]
         df["edge_strength_per_density"] = df["mean_edge_strength"] / (
@@ -127,16 +131,17 @@ def _engineer_features(df_46: pd.DataFrame) -> pd.DataFrame:
             np.maximum(df["orientation_ratio"].values, 0.0)
         )
 
+    # --- D. Color Channel Heterogeneity & Cross-Channel Ratios (Member 1) ---
     known_m2_m3 = {
         "edge_density",
         "mean_edge_strength",
         "orientation_ratio",
-        "shape_area",
-        "shape_perimeter",
-        "shape_circularity",
-        "shape_aspect_ratio",
+        "sn_straight",
+        "sn_left",
+        "sn_right",
+        "sn_entropy",
         *chain_cols,
-        *[f"{metric}_{angle}" for metric in glcm_metrics for angle in angles],
+        *[f"glcm_{metric}_{angle}" for metric in glcm_metrics for angle in angles],
     }
     color_cols = [column for column in df_46.columns if column not in known_m2_m3]
     mean_cols = [column for column in color_cols if "mean" in column.lower()]
@@ -169,13 +174,14 @@ engineer_features = _engineer_features
 def _feature_category(name: str) -> str:
     """Group model features into the existing Color, Shape, and Texture views."""
     lowered = name.lower()
-    if lowered.startswith(("shape_", "chain_")):
+    if lowered.startswith(("shape_", "chain_", "sn_")):
         return "Shape"
     if lowered.startswith(
         (
             "edge_",
             "mean_edge",
             "orientation_",
+            "log_orientation_",
             "contrast_",
             "homogeneity_",
             "energy_",
